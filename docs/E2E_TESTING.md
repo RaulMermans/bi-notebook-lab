@@ -14,10 +14,9 @@ npm run test:e2e
 
 ## Journeys covered
 
-The brief lists five candidate journeys (A–E). This sprint implements two —
-the two that exercise the biggest genuinely-new Sprint 16 surfaces — rather
-than all five, per an explicit "breadth pass, skip/stub the heaviest items"
-scoping decision for this sprint.
+The release suite covers three of the five candidate journeys (A–E).
+Journeys A and D were added in Sprint 16. Journey C covers the Free Lab
+query editor’s duplicate-removal workflow.
 
 - **Journey A — First-Time Free Lab** (`tests/e2e/free-lab-first-time.spec.ts`):
   open the app cold, start a Practice Project from the empty-state gallery,
@@ -33,6 +32,13 @@ scoping decision for this sprint.
   specifically so "create a measure" is the very next action, matching the
   spirit of "first successful action" the journey is meant to prove.
 
+- **Journey C — Power Query** (`tests/e2e/power-query.spec.ts`):
+  load the Power Query Lab dataset, open `Customers_Dirty` in the query
+  editor and remove duplicates by `customer_id`. Check the preview drops
+  from 108 to 101 rows, switch back to Source to verify 108 rows, then reload
+  and verify the saved step and both previews. Asserts zero unexpected
+  console/page errors.
+
 - **Journey D — Portable Project** (`tests/e2e/portable-project.spec.ts`):
   export the active project, mutate the workspace (add a measure that must
   NOT survive), import the exported bundle back, and assert the mutation is
@@ -47,10 +53,9 @@ scoping decision for this sprint.
   integration-test coverage (`tests/runtime/learning/*`,
   `tests/runtime/validation/*`) exercising the exact same
   `runValidation`/scoring path a browser session would hit; a browser-level
-  duplicate was judged lower priority than the two journeys above for this
-  pass.
-- **Journey C — Power Query** (apply a transformation, preview, Custom
-  Column, output updates): also has deep headless coverage
+  test remains deferred.
+- **Additional Power Query paths** (such as adding a Custom Column and loading
+  its output into a model) are covered headlessly
   (`tests/runtime/query/**`, `tests/runtime/query/steps/**`).
 - **Journey E — Destructive Integrity** (blocked delete, workspace survives):
   covered exhaustively at the runtime level
@@ -58,12 +63,9 @@ scoping decision for this sprint.
   is what's being tested, and that logic is framework-free and already
   fully exercised without a browser.
 
-None of these are untested — they're covered at the level that actually
-proves correctness (the runtime), with the two chosen browser journeys
-covering what only a real browser session can prove: that the UI wiring,
-IndexedDB persistence, file download/upload, and native browser dialogs
-(the import confirmation) actually work end to end. Adding B/C/E as browser
-tests remains a reasonable next step if/when the E2E suite grows.
+The runtime suite verifies the deferred behavior. The browser journeys
+cover UI wiring, IndexedDB persistence, file download/upload and the browser’s
+project import confirmation dialog.
 
 ## Philosophy
 
